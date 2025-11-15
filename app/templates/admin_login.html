@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Admin Login{% endblock %}
+{% block content %}
+
+    <div class="wrapper">
+        
+        <div class="auth-content">
+            
+            <div class="card">
+                
+                <div class="card-body text-center">
+                    
+                    <div class="mb-4">
+                        <img class="brand" style="width: 8rem;" src="{{ url_for('static', filename='uploads/logo.png') }}" alt="logo">
+                        
+                    </div>
+                    <h4 class="mb-4 text-muted text-center">Admin Login</h4>
+                    <h6 class="mb-4 text-muted">Login to your account</h6>
+                    <form method="POST">
+                        <div class="mb-3 text-start">
+                            <label for="email" class="form-label">Email adress</label>
+                            <input type="email" class="form-control" name="email" placeholder="Enter Email" required>
+                        </div>
+                        <div class="mb-3 text-start">
+                            <label for="password" class="form-label">Password</label>
+                            <input type="password" class="form-control" name="password" placeholder="Password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary shadow-2 mb-4"><a style="color: white;text-decoration: none;" >Login</a></button>
+                    </form>
+                    <p class="mb-2 text-muted">Forgot password? <a href="/forget_password">Reset</a></p>
+                    <p class="mb-0 text-muted">Don't have account yet? <a href="/admin_signup">Signup</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endblock %}
+
+    {% block scripts %}
+    {% endblock %}

@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+{% block title %}Manage Categories{% endblock %}
+{% block content %}
+
+<div class="container" style="margin-top: 10rem;">
+  <table class="table table-hover table-striped">
+    <thead>
+      <tr class="table-secondary">
+        <th scope="col">رقم الصنف</th>
+        <th scope="col">اسم الصنف</th>
+        <th scope="col">تعديل</th>
+        <th scope="col">حذف</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for category in categories_list %}
+      <tr class="table-info">
+        <th scope="row">{{ category.id }}</th>
+        <td>
+          <input class="form-check-input banners-checkbox" name="banners" type="checkbox" value="{{ category.id }}"
+            id="subscriber-{{ loop.index }}">
+          <label class="form-check-label" for="subscriber-{{ loop.index }}">
+            {{ category.name }}
+          </label>
+        </td>
+        <td>
+          <!-- Edit Button -->
+          <button class="btn btn-Info bg-gradient btn-feature ms-2 edit-category-btn" 
+                  data-id="{{ category.id }}" data-name="{{ category.name }}" data-bs-toggle="modal" 
+                  data-bs-target="#editCategoryModal">
+                  <i class="fa-regular fa-pen-to-square"></i>
+          </button>
+        </td>
+        <td>
+          <!-- Delete Button -->
+          <button class="btn btn-danger bg-gradient btn-feature ms-2 delete-category-btn" 
+                  data-id="{{ category.id }}" data-name="{{ category.name }}" data-bs-toggle="modal" 
+                  data-bs-target="#deleteCategoryModal">
+            <i class="fas fa-minus"></i>
+          </button>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <!-- Add New Category Form -->
+  <div class="mb-3">
+    <form method="POST" style="max-width: 50%;">
+      <div class="container">
+        <div class="mb-3 text-start input-group">
+          <label for="new_category" class="form-label" style="color: black;">اضف صنف جديد</label>
+          <input type="text" class="form-control ms-3" name="new_category" id="new_category" placeholder="اضف اسم الصنف الجديد" required>
+          <div class="invalid-feedback">
+            <i class="fas fa-exclamation-circle"></i> الرجاء ادخال اسم الصنف الجديد.
+          </div>
+          <button class="btn btn-secondary bg-gradient ms-3" type="submit">حفظ</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Edit Category Modal -->
+<div class="modal fade" id="editCategoryModal" tabindex="-1" aria-labelledby="editCategoryLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <form method="POST" id="editCategoryForm">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="editCategoryLabel">Edit Category</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" name="category_id" id="edit_category_id">
+          <div class="mb-3">
+            <label for="edit_category_name" class="form-label">Category Name</label>
+            <input type="text" class="form-control" name="category_name" id="edit_category_name" required>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save changes</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal fade" id="deleteCategoryModal" tabindex="-1" aria-labelledby="deleteCategoryLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="deleteCategoryLabel">Delete Category</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <p>Are you sure you want to delete the category "<span id="delete_category_name"></span>"?</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <a id="confirmDeleteBtn" href="#" class="btn btn-danger">Delete</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+  // Edit Category Modal Script
+  document.querySelectorAll('.edit-category-btn').forEach(button => {
+    button.addEventListener('click', function() {
+      const id = this.getAttribute('data-id');
+      const name = this.getAttribute('data-name');
+      // Set the form action dynamically
+      document.getElementById('editCategoryForm').action = `/update_categories_name/${id}`;
+      document.getElementById('edit_category_id').value = id;
+      document.getElementById('edit_category_name').value = name;
+    });
+  });
+
+
+  // Delete Category Modal Script
+  document.querySelectorAll('.delete-category-btn').forEach(button => {
+    button.addEventListener('click', function() {
+      const id = this.getAttribute('data-id');
+      const name = this.getAttribute('data-name');
+      document.getElementById('delete_category_name').innerText = name;
+      document.getElementById('confirmDeleteBtn').setAttribute('href', `/delete_catagory/${id}`);
+    });
+  });
+</script>
+{% endblock %}

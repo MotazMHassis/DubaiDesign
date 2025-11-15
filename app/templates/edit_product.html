@@ -1,0 +1,303 @@
+{% extends "base.html" %}
+{% block title %}Add banner product{% endblock %}
+{% block content %}
+
+<div class="container">
+    <h2 class="mb-4">Edit Product</h2>
+    <form id="deviceForm" class="needs-validation" method="POST" action="/edit_product/{{product_to_edit.id}}" enctype="multipart/form-data" novalidate>
+        <div class="category d-flex justify-content-end align-items-start">
+            <div class="container mb-3">
+                <div class="mb-3 text-start">
+                    <label for="company" class="form-label">Company</label>
+                    <select name="company" id="company" class="form-select" required>
+
+                        <option value="{{product_to_edit.company.name}}" selected>{{product_to_edit.company.name}}</option>
+                        {% for company in companies %}
+                        {% if company.name != product_to_edit.company.name %}
+                        <option value="{{company.name}}">{{company.name}}</option>
+                        {% endif %}
+                        {% endfor %}
+                    </select>
+                </div>
+                <div style="margin-top: 2.1rem;">
+                    <input type="text" id="newCompany" placeholder="Enter new Company" class="form-control" />
+                    <button class="btn btn-secondary bg-gradient mt-2" onclick="addCompany(event)">Add Company</button>
+                </div>
+            </div>
+            <div class="container">
+                <div class="mb-3 text-start">
+                    <label for="category" class="form-label">Category</label>
+                    <select name="category" id="category" class="form-select" required>
+                        <option value="{{product_to_edit.category.name}}" selected>{{product_to_edit.category.name}}</option>
+                        {% for category in categories %}
+                            {% if category.name != product_to_edit.category.name %}
+                            <option value="{{category.name}}">{{category.name}}</option>
+                            {% endif %}
+                        {% endfor %}
+                    </select>
+                </div>
+                <div style="margin-top: 2.1rem;">
+                    <input type="text" id="newCategory" placeholder="Enter new category" class="form-control" />
+                    <button class="btn btn-secondary bg-gradient mt-2" onclick="addCategory(event)">Add
+                        Category</button>
+                </div>
+            </div>
+        </div>
+        <div class="mb-3">
+            <label for="deviceName" class="form-label">Device Name</label>
+            <input type="text" class="form-control" id="deviceName" name="device_name" value="{{product_to_edit.name}}" required>
+            <div class="invalid-feedback">
+                Please provide a device name.
+            </div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Current Device Images</label>
+            <div class="row d-flex flex-wrap align-content-start justify-content-center">
+                {% for image in product_to_edit.images %}
+                <div class="col-4 col-md-3 col-lg-2 d-flex flex-column align-items-center justify-content-end mb-3" style="max-width: 150px;"> <!-- Set max width for item div -->
+                    <img src="{{ url_for('static', filename='uploads/' ~ image.filename) }}" alt="Device Image" class="img-fluid" style="max-width: 75px; height: auto;"> <!-- Smaller images -->
+                    <a href="/product_image/delete/{{ product_to_edit.id }}/{{ image.id }}" class="btn btn-outline-danger btn-square-md mt-2 text-center">
+                        <i class="fas fa-trash"></i> Remove
+                    </a>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Device Images</label>
+            <div class="input-group mb-3">
+                <input type="file" class="form-control" id="deviceImages" name="device_images" multiple
+                    accept="image/*">
+                <button class="btn btn-secondary bg-gradient ms-3" type="button" id="addImageBtn">Add Image</button>
+            </div>
+            <div id="imagePreview"></div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Current Features</label>
+            <div>
+                {% for feature in product_to_edit.features %}
+                <div class="feature-row">
+                    <input type="text" class="form-control" value="{{feature.name}}" disabled>
+                    <textarea class="form-control feature-value" placeholder="Feature Value" disabled>{{feature.value}}</textarea>
+                    <a href="/product_feature/delete/{{product_to_edit.id}}/{{feature.id}}" class="btn btn-danger bg-gradient btn-feature ms-2"><i class="fas fa-minus"></i></a>
+                </div>
+                {% endfor %}
+            </div>
+
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Features</label>
+            <div id="featuresContainer"></div>
+            <div class="input-group mb-3">
+                <input type="text" class="form-control" id="newFeatureInput" placeholder="Enter new feature" />
+                <button class="btn btn-secondary bg-gradient" type="button" onclick="addFeature()">Add Feature</button>
+            </div>
+            <select class="form-select" id="existingFeatures">
+                <option value="">Select existing feature</option>
+
+            </select>
+            <button class="btn btn-secondary bg-gradient" type="button" onclick="addExistingFeature()">Add Existing
+                Feature</button>
+        </div>
+        <div class="mb-3">
+            <label for="Description" class="form-label">Device Description:</label>
+            <div class="formatting-toolbar">
+                <button type="button" class="btn btn-sm btn-outline-secondary" onclick="insertSymbol('&#8226;');">
+                    <i class="fas fa-circle"></i>
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" onclick="insertSymbol('&#9675;');">
+                    <i class="fas fa-circle-notch"></i>
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" onclick="insertSymbol('&#8594;');">
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" onclick="insertSymbol('&#10003;');">
+                    <i class="fas fa-check"></i>
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" onclick="insertSymbol('&#10006;');">
+                    <i class="fas fa-times"></i>
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" onclick="insertSymbol('&#10004;');">
+                    <i class="fas fa-check-circle"></i>
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" onclick="insertSymbol('&#9989;');">
+                    <i class="fas fa-check-circle" style="color: green;"></i>
+                </button>
+            </div>
+            <textarea class="form-control" id="Description" name="description" rows="3">{{product_to_edit.description}}</textarea>
+        </div>
+        <button type="submit" class="btn btn-success bg-gradient">Submit</button>
+    </form>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/features_view.js') }}"></script>
+<script>
+    const featuresContainer = document.getElementById('featuresContainer');
+    const newFeatureInput = document.getElementById('newFeatureInput');
+    const existingFeatures = document.getElementById('existingFeatures');
+
+    function addFeature() {
+        const featureValue = newFeatureInput.value.trim();
+        if (featureValue !== '') {
+            createFeatureRow(featureValue);
+            newFeatureInput.value = '';
+        } else {
+            alert('Please enter a feature name.');
+        }
+    }
+
+    function addExistingFeature() {
+        const selectedFeature = existingFeatures.value;
+        if (selectedFeature !== '') {
+            createFeatureRow(selectedFeature);
+            existingFeatures.value = '';
+        } else {
+            alert('Please select an existing feature.');
+        }
+    }
+
+    function createFeatureRow(featureName) {
+        const row = document.createElement('div');
+        row.className = 'feature-row';
+        row.innerHTML = `
+            <input type="text" class="form-control" name="feature_name" value="${featureName}" required>
+            <textarea class="form-control feature-value" placeholder="Feature Value" name="feature_value" required></textarea>
+            <button type="button" class="btn btn-danger bg-gradient btn-feature ms-2" onclick="removeFeature(this)">
+                <i class="fas fa-minus"></i>
+            </button>
+        `;
+        featuresContainer.appendChild(row);
+
+        const textarea = row.querySelector('textarea');
+        textarea.addEventListener('focus', expandTextarea);
+        textarea.addEventListener('blur', contractTextarea);
+        textarea.addEventListener('input', adjustTextareaHeight);
+    }
+
+    function removeFeature(btn) {
+        btn.closest('.feature-row').remove();
+    }
+
+    function expandTextarea() {
+        this.style.height = 'auto';
+        this.style.height = (this.scrollHeight) + 'px';
+    }
+
+    function contractTextarea() {
+        if (this.value.split('\n').length > 1) {
+            this.style.height = 'auto';
+            this.style.height = (this.scrollHeight) + 'px';
+        } else {
+            this.style.height = '38px';
+        }
+    }
+
+    function adjustTextareaHeight() {
+        if (this === document.activeElement) {
+            this.style.height = 'auto';
+            this.style.height = (this.scrollHeight) + 'px';
+        }
+    }
+
+    // Add initial feature row
+    createFeatureRow('');
+
+    // Handle image upload
+    const imageInput = document.getElementById('deviceImages');
+    const imagePreview = document.getElementById('imagePreview');
+    const addImageBtn = document.getElementById('addImageBtn');
+    const selectedFiles = new DataTransfer();
+
+    function handleImageUpload(files) {
+        for (let i = 0; i < files.length; i++) {
+            const file = files[i];
+            selectedFiles.items.add(file);
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                const container = document.createElement('div');
+                container.className = 'image-container';
+                container.innerHTML = `
+                    <img src="${e.target.result}" alt="Device Image" style="max-width: 100px; max-height: 100px;">
+                    <span class="delete-image" style="cursor: pointer;">&times;</span>
+                `;
+                container.querySelector('.delete-image').addEventListener('click', function () {
+                    container.remove();
+                    for (let j = 0; j < selectedFiles.files.length; j++) {
+                        if (selectedFiles.files[j].name === file.name) {
+                            selectedFiles.items.remove(j);
+                            break;
+                        }
+                    }
+                    imageInput.files = selectedFiles.files;
+                });
+                imagePreview.appendChild(container);
+            };
+            reader.readAsDataURL(file);
+        }
+        imageInput.files = selectedFiles.files;
+    }
+
+    imageInput.addEventListener('change', function (event) {
+        handleImageUpload(event.target.files);
+    });
+
+    addImageBtn.addEventListener('click', function () {
+        imageInput.click();
+    });
+
+    // Form submission handling
+    const form = document.getElementById('deviceForm');
+    form.addEventListener('submit', function (event) {
+        if (!form.checkValidity()) {
+            event.preventDefault();
+            event.stopPropagation();
+        }
+        form.classList.add('was-validated');
+    });
+
+    // Add company and category functions
+    function addCategory(event) {
+        event.preventDefault();
+        const newCategory = document.getElementById('newCategory').value.trim();
+        if (newCategory !== '') {
+            const newCategoryItem = document.createElement('option');
+            newCategoryItem.value = newCategory;
+            newCategoryItem.textContent = newCategory;
+            document.getElementById('category').appendChild(newCategoryItem);
+            document.getElementById('newCategory').value = '';
+        } else {
+            alert('Please enter a category name.');
+        }
+    }
+
+    function addCompany(event) {
+        event.preventDefault();
+        const newCompany = document.getElementById('newCompany').value.trim();
+
+        if (newCompany !== '') {
+            const newCompanyItem = document.createElement('option');
+            newCompanyItem.value = newCompany;
+            newCompanyItem.textContent = newCompany;
+
+            current=document.getElementById('company')
+
+            document.getElementById('company').appendChild(newCompanyItem);
+            document.getElementById('newCompany').value = '';
+            console.log(current)
+        } else {
+            alert('Please enter a company name.');
+        }
+    }
+
+    function insertSymbol(symbol) {
+        const textarea = document.getElementById('Description');
+        const start = textarea.selectionStart;
+        const end = textarea.selectionEnd;
+        textarea.value = textarea.value.substring(0, start) + symbol + textarea.value.substring(end);
+        textarea.selectionStart = textarea.selectionEnd = start + symbol.length;
+        textarea.focus();
+    }
+</script>
+{% endblock %}

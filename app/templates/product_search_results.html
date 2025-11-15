@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Search Results Page{% endblock %}
+{% block content %}
+
+<main style="margin-top: 4rem;">
+	<section class="popular-section">
+		<h2 class="section-title">Search Results for "{{ keyword if keyword else 'None' }}"</h2>
+		<div class="mb-4" >
+            <h5>Search Criteria:</h5>
+			<div style="display: flex;justify-content: center;">
+				<p style="margin:0 5rem;">Company: {{ company if company != 'all' else 'All Companies' }}</p>
+            	<p style="margin:0 5rem;">Category: {{ category if category != 'all' else 'All Categories' }}</p>
+			</div>
+            
+        </div>
+		{% if products %}
+		<div>
+			<div class="product-grid">
+				{% for item in products[::-1] %}
+				<a href="/product/{{ item.id }}" class="product-card" style="width: 250px;height: 320px;">
+					<div class="product-image-wrapper">
+						{% if item.images.0 %}
+						<img src="{{ url_for('static', filename='uploads/' ~ item.images.0.filename) }}"
+							alt="{{ item.name }}" class="product-image">
+						{% else %}
+						<img src="{{ url_for('static', filename='uploads/default.png') }}"
+							alt="{{ item.name }}" class="product-image">
+						{% endif %}
+					</div>
+					<div class="product-info">
+						<h3 class="product-name">{{ item.name }}</h3>
+					</div>
+				</a>
+				{% endfor %}
+			</div>
+		</div>
+		{% else %}
+		<div class="alert alert-info" role="alert">
+			No products found matching your search criteria.
+		</div>
+	{% endif %}
+	</section>
+</main>
+
+
+
+
+{% endblock %}
+
+{% block scripts %}
+{% endblock %}

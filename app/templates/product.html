@@ -1,0 +1,209 @@
+{% extends "base.html" %}
+{% block meta_data%}
+<meta property="og:title" content="{{ this_product.name }}">
+<meta property="og:description" content="{{ this_product.description }}">
+<meta property="og:image"
+    content="{{ url_for('static', filename='uploads/' + product_info['image'], _external=True) }}">
+<meta property="og:url" content="{{ url_for('main.product', product_id=this_product.id, _external=True) }}">
+<meta property="og:type" content="product">
+{% endblock %}
+{% block title %}View Product Page{% endblock %}
+{% block content %}
+<div style="margin-top: 8rem;" class="internal-main-content">
+    <div class="container mt-5">
+        <div class="row">
+            <div class="col-md-6 mt-5 image-preview-area">
+                <div class="swiper main-image-swiper">
+                    <div class="swiper-wrapper">
+                        {% for image in product_info.images %}
+                        <div class="swiper-slide">
+                            <div class="image-wrapper-product">
+                                <img src="{{ url_for('static', filename='uploads/' ~ image) }}" class="img-fluid"
+                                    alt="Product Image">
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <!-- Add Pagination (optional) -->
+                    <div class="swiper-pagination"></div>
+
+                    <!-- Add Navigation buttons -->
+                    <div class="swiper-button-prev"></div>
+                    <div class="swiper-button-next"></div>
+                </div>
+                <div class="swiper thumbnail-swiper">
+                    <div class="swiper-wrapper">
+                        {% for thumb in product_info.thumbnails %}
+                        <div class="swiper-slide">
+                            <img src="{{ url_for('static', filename='uploads/' ~ thumb) }}" alt="Product Thumbnail"
+                                class="thumbnail" onclick="changeImage(this, {{ loop.index0 }})">
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <!-- Add Pagination (optional) -->
+                    <div class="swiper-pagination"></div>
+
+                    <!-- Add Navigation buttons -->
+                    <div class="swiper-button-prev"></div>
+                    <div class="swiper-button-next"></div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="product-details" style="padding-left: 4rem; margin-top: 3rem;">
+
+                    <h1>{{this_product.name}}</h1>
+                    <h4>Features</h4>
+                    <ul class="feature-list">
+                        {% for feature in this_product.features %}
+                        <li class="feature-item"><i class="fas fa-check feature-icon"></i>
+                            <span class="feature-name">{{feature.name}}:</span>
+                            <span class="feature-value-view">{{feature.value}}</span>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                    <div class="share-links" data-product-id="{{ this_product.id }}"
+                        data-product-name="{{ this_product.name }}"
+                        data-product-image="{{ url_for('static', filename='uploads/' + product_info['image'], _external=True) }}">
+                        <label>Share:</label>
+                        <a class="facebook" href="#" onclick="shareOnFacebook(this); return false;">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                        <a class="twitter" href="#" onclick="shareOnTwitter(this); return false;">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a class="whatsapp" href="#" onclick="shareOnWhatsApp(this); return false;">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="product-page">
+            <div class="row">
+                <div class="col-12 col-md-8 col-lg-9">
+                    <div class="data-wrapper">
+                        <div class="details-wrapper">
+                            <div class="title">
+                                <h3 style="font-size: 20px;">Description</h3>
+                            </div>
+                            <div class="body-box">
+                                <pre class="product-description"
+                                    style="font-size: 17px;">{{this_product.description}}</pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<main>
+    <section class="suggestion-section">
+        <h2 class="section-title">You may also like</h2>
+        <div class="suggestion-swiper" style="padding-bottom: 53px;">
+            <div class="swiper-wrapper ">
+                {% for item in similar_product[::-1] %}
+                <div class="swiper-slide suggestion-slide text-center">
+                    <div class="product-card-new">
+                        <div class="suggestion-card shadow-sm">
+                            <div class="suggestion-label-top">
+                                <a href="/handle_logo_click/{{ item.company.id }}">{{ item.company.name }}</a>
+                            </div>
+                            <div class="suggestion-card-img-wrapper">
+                                <a href="/product/{{ item.id }}">
+                                    {% if item.images.0 %}
+                                    <img src="{{ url_for('static', filename='uploads/' ~ item.images.0.filename) }}"
+                                        alt="{{ item.name }}" class="suggestion-card-img-top">
+                                    {% else %}
+                                    <img src="{{ url_for('static', filename='uploads/default.png') }}"
+                                        alt="{{ item.name }}" class="suggestion-card-img-top">
+                                    {% endif %}
+                                </a>
+
+                            </div>
+                            <div class="suggestion-label-top">
+                                <a href="/handle_logo_click/{{ item.company.id }}">{{ item.company.name }}</a>
+                            </div>
+                            <div class="suggestion-card-body">
+                                <h5 class="suggestion-card-title">
+                                    <a href="/product/{{ item.id }}">{{ item.name }}</a>
+                                </h5>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+</main>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+<script>
+    const mainImageSwiper = new Swiper('.main-image-swiper', {
+        slidesPerView: 1,
+        spaceBetween: 10,
+        loop: true,
+        autoplay: {
+            delay: 5000,
+            disableOnInteraction: false,
+        },
+        pagination: {
+            el: '.swiper-pagination',
+            clickable: true,
+        },
+        navigation: {
+            nextEl: '.swiper-button-next',
+            prevEl: '.swiper-button-prev',
+        },
+    });
+
+    const thumbnail_swiper = new Swiper('.thumbnail-swiper', {
+        slidesPerView: 3,
+        spaceBetween: 5,
+        loop: true,
+        autoplay: {
+            delay: 5000,
+            disableOnInteraction: false,
+        },
+        navigation: {
+            nextEl: '.swiper-button-next',
+            prevEl: '.swiper-button-prev',
+        },
+    });
+
+    // Link thumbnail clicks to main image swiper
+    function changeImage(thumbnail, index) {
+        mainImageSwiper.slideToLoop(index);  // Slide to the selected image
+        const thumbnails = document.querySelectorAll('.thumbnail');
+        thumbnails.forEach(thumb => thumb.classList.remove('active'));
+        thumbnail.classList.add('active');
+    }
+</script>
+<script>
+    function shareOnFacebook(element) {
+        const container = element.closest('.share-links');
+        const url = encodeURIComponent(window.location.href);
+        const title = encodeURIComponent(container.dataset.productName);
+        window.open(`https://www.facebook.com/sharer/sharer.php?u=${url}`, '_blank');
+    }
+
+    function shareOnTwitter(element) {
+        const container = element.closest('.share-links');
+        const url = encodeURIComponent(window.location.href);
+        const title = encodeURIComponent(container.dataset.productName);
+        window.open(`https://twitter.com/intent/tweet?url=${url}&text=${title}`, '_blank');
+    }
+
+    function shareOnWhatsApp(element) {
+        const container = element.closest('.share-links');
+        const url = encodeURIComponent(window.location.href);
+        const title = encodeURIComponent(container.dataset.productName);
+        window.open(`https://api.whatsapp.com/send?text=${title} ${url}`, '_blank');
+    }
+    </script>
+{% endblock %}

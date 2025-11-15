@@ -1,0 +1,206 @@
+{% extends "base.html" %}
+{% block meta_data%}
+<meta name="description" content="{{ meta.description }}">
+<meta name="keywords" content="{{ meta.keywords }}">
+<meta name="author" content="{{ meta.author }}">
+<meta property="og:title" content="{{ meta.title }}">
+<meta property="og:description" content="{{ meta.description }}">
+<meta property="og:image" content="{{ meta.image }}">
+<meta property="og:url" content="{{ meta.url }}">
+<meta name="google-site-verification" content="genePrYnrU150YrbMdHGPUzbQvoOcVjNMVuJ9GCKyNM" />
+<link rel="canonical" href="{{ meta.url }}">
+{% endblock %}
+{% block title %}{{ meta.title }}{% endblock %}
+{% block extra_head %}
+<script>
+    // Immediately show preloader
+    document.addEventListener('DOMContentLoaded', function() {
+        document.querySelector('.preloader').style.display = 'flex';
+    });
+</script>
+{% endblock %}
+{% block body_class %}home-page{% endblock %}
+
+{% block content %}
+
+<main style="margin-top: 4rem;">
+	<section class="news-section">
+		<div class="swiper news-swiper">
+			<div class="swiper-wrapper">
+				{% for item in news[::-1] %}
+				<div class="swiper-slide text-center">
+					<img src="{{ url_for('static', filename='uploads/' ~ item.filename) }}" alt="{{item.filename}}"
+						class="news-image img-fluid">
+					<!-- <div class="news-overlay">
+						<div class="container">
+							<h3 class="news-title">Your News Title Here</h3>
+							<p class="news-description">Your description or additional text goes here.</p>
+						</div>
+					</div> -->
+				</div>
+				{% endfor %}
+			</div>
+			<div class="swiper-pagination"></div>
+			<div class="swiper-button-prev"></div>
+			<div class="swiper-button-next"></div>
+		</div>
+	</section>
+
+	<section class="brands-section">
+		<h2 class="section-title">Banner Types</h2>
+		<div class="swiper brands-swiper" style="padding-bottom: 19px;">
+			<div class="swiper-wrapper">
+				{% for item in companies[::-1] %}
+				<div class="swiper-slide brand-slide">
+					<a href="/handle_logo_click/{{item.id}}" class="brand-link">
+						<img src="{{ url_for('static', filename='uploads/' ~ item.logo) }}" alt="{{item.name}}"
+							class="brand-image">
+					</a>
+				</div>
+				{% endfor %}
+			</div>
+			<div class="swiper-pagination"></div>
+			<div class="swiper-button-prev"></div>
+			<div class="swiper-button-next"></div>
+		</div>
+	</section>
+	<section class="popular-section">
+		<h2 class="section-title">Most Popular</h2>
+		<div>
+			<div class="product-grid">
+				{% for item in popular[::-1] %}
+				<div class="col-auto product-card-new mx-2 mb-4">
+					<div class="suggestion-card shadow-sm">
+						<a href="/product/{{ item.id }}">
+							{% if item.images.0 %}
+							<img src="{{ url_for('static', filename='uploads/' ~ item.images.0.filename) }}"
+								alt="{{ item.name }}" class="card-img-top">
+							{% else %}
+							<img src="{{ url_for('static', filename='uploads/default.png') }}" alt="{{ item.name }}"
+								class="card-img-top">
+							{% endif %}
+						</a>
+						<div class="label-top shadow-sm">
+							<a class="text-white" href="/handle_logo_click/{{ item.company.id }}">{{ item.company.name }}</a>
+						</div>
+						<div class="card-body">
+							<h5 class="suggestion-card-title">
+								<a target="_blank" href="/product/{{ item.id }}">{{ item.name }}</a>
+							</h5>
+
+						</div>
+					</div>
+				</div>
+				{% endfor %}
+			</div>
+		</div>
+	</section>
+	<section class="popular-section" style="margin-top: 4rem;">
+		<h2 class="section-title">Our Services</h2>
+
+		<div id="product-grid" class="product-grid">
+
+			{% for item in items[::-1] %}
+				<div class="col-auto product-card-new mx-2 mb-4">
+					<div class="suggestion-card shadow-sm">
+						<a href="/product/{{ item.id }}">
+							<img src="{{ url_for('static', filename='uploads/' ~ item.image) }}"
+								alt="{{ item.name }}" class="card-img-top">
+						</a>
+						<div class="label-top shadow-sm">
+							<a class="text-white" href="/handle_logo_click/{{ item.company_id }}">{{ item.company_name }}</a>
+						</div>
+						<div class="card-body">
+							<h5 class="suggestion-card-title">
+								<a target="_blank" href="/product/{{ item.id }}">{{ item.name }}</a>
+							</h5>
+
+						</div>
+					</div>
+				</div>
+				{% endfor %}
+		</div>
+		<div id="pagination" class="text-center" style="margin-top: 5rem;">
+			<ul class="pagination" style="display: flex;justify-content: center;">
+				{% if page > 1 %}
+				<li class="page-item"><a class="page-link" href="?page={{ page - 1 }}"
+						data-page="{{ page - 1 }}">Previous</a></li>
+				{% endif %}
+				{% for p in range(1, total_pages + 1) %}
+				{% if p >= page - 1 and p <= page + 1 %} <li class="page-item {{ 'active' if p == page else '' }}"><a
+						class="page-link" href="?page={{ p }}" data-page="{{ p }}">{{ p }}</a></li>
+					{% endif %}
+					{% endfor %}
+					{% if page < total_pages %} <li class="page-item"><a class="page-link" href="?page={{ page + 1 }}"
+							data-page="{{ page + 1 }}">Next</a></li>
+						{% endif %}
+			</ul>
+		</div>
+	</section>
+	<section class="suggestion-section">
+		<h2 class="section-title">You may also like</h2>
+		<div class="suggestion-swiper" style="padding-bottom: 53px;">
+			<div class="swiper-wrapper ">
+				{% for item in devices[::-1] %}
+				<div class="swiper-slide suggestion-slide text-center">
+					<div class="product-card-new">
+						<div class="suggestion-card shadow-sm">
+							<div class="suggestion-label-top">
+								<a href="/handle_logo_click/{{ item.company.id }}">{{ item.company.name }}</a>
+							</div>
+							<div class="suggestion-card-img-wrapper">
+								<a href="/product/{{ item.id }}">
+									{% if item.images.0 %}
+									<img src="{{ url_for('static', filename='uploads/' ~ item.images.0.filename) }}"
+										alt="{{ item.name }}" class="suggestion-card-img-top">
+									{% else %}
+									<img src="{{ url_for('static', filename='uploads/default.png') }}" alt="{{ item.name }}"
+									class="suggestion-card-img-top">
+									{% endif %}
+								</a>
+							</div>
+							<div class="suggestion-label-top">
+								<a href="/handle_logo_click/{{ item.company.id }}">{{ item.company.name }}</a>
+							</div>
+							<div class="suggestion-card-body">
+								<h5 class="suggestion-card-title">
+									<a href="/product/{{ item.id }}">{{ item.name }}</a>
+								</h5>
+							</div>
+
+						</div>
+					</div>
+				</div>
+				{% endfor %}
+			</div>
+		</div>
+	</section>
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+<script src="{{ url_for('static', filename='js/script_cards.js') }}"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const preloader = document.querySelector('.preloader');
+        const logo = document.querySelector('.logo');
+        const contentWrapper = document.querySelector('.content-wrapper');
+
+        // Fade in logo
+        setTimeout(() => {
+            logo.style.opacity = '1';
+        }, 100);
+
+        // Fade out preloader and show content
+        setTimeout(() => {
+            preloader.style.opacity = '0';
+            setTimeout(() => {
+                preloader.style.display = 'none';
+                contentWrapper.style.opacity = '1';
+            }, 1000);
+        }, 2000);
+    });
+</script>
+
+{% endblock %}

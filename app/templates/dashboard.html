@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}Dubai Design || Dashboard{% endblock %}
+{% block content %}
+
+<div class="row" style="margin-top: 11rem;margin-left: 5rem;margin-bottom: 2rem;">
+    <div class="col-md-12 page-header">
+        <div class="page-pretitle">Overview</div>
+        <h2 class="page-title">Dashboard</h2>
+    </div>
+</div>
+<h3 class="text-center page-title">Welcome {{admin.name}}</h3>
+
+<div class="row justify-content-center mt-5" style="text-align: center; padding-bottom: 13rem;">
+    <div class="col-sm-6 col-md-6 col-lg-3 mt-3">
+        <div class="card" style="height:10rem;
+        margin: 0 auto;
+        width: 20rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;">
+            <div class="content">
+                <div class="row">
+                    <div class="col-sm-4">
+                        <div class="icon-big text-center">
+                            <i class="violet fas fa-eye" style="margin-left: 0.5rem;font-size: 4rem;"></i>
+                        </div>
+                    </div>
+                    <div class="col-sm-8">
+                        <div class="detail">
+                            <p class="detail-subtitle">Page views</p>
+                            <span class="number" >{{views.views_count}}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-md-6 col-lg-3 mt-3">
+        <div class="card" style="height: 10rem; margin: 0 auto; width: 20rem; display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="content">
+                <div class="row align-items-center">
+                    <div class="col-sm-4 text-center">
+                        <div class="icon-big">
+                            <i class="orange fas fa-users fa-1x me-2" style="margin-left: 0.5rem;font-size: 4rem;"></i> <!-- Adjusted size and added margin -->
+                        </div>
+                    </div>
+                    <div class="col-sm-8">
+                        <div class="detail">
+                            <p class="detail-subtitle mb-1">Users Joined</p>
+                            <span class="number h1">{{user_count}}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-md-6 col-lg-3 mt-3">
+        <div class="card" style="height:10rem;
+        margin: 0 auto;
+        width: 20rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;">
+            <div class="content">
+                <div class="row">
+                    <div class="col-sm-4"></div>
+                        <div class="icon-big text-center">
+                            <i class="violet fas fa-envelope"></i>
+                        </div>
+                    </div>
+                    <div class="dfd text-center">
+                        <h4 class="mb-0">+{{subscriber_count}}</h4>
+                        <p class="text-muted">E-MAIL SUBSCRIBERS</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='assets/js/script.js') }}"></script>
+{% endblock %}

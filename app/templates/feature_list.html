@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Manage Features{% endblock %}
+{% block content %}
+
+
+  <div class="container" style="margin-top: 10rem;">
+
+    <table class="table table-hover table-striped">
+      <thead>
+        <tr class="table-secondary">
+          <th scope="col">Feature id</th>
+          <th scope="col">Feature Name</th>
+          <th scope="col">Edit Feature</th>
+          <th scope="col">Delete</th>
+          <th scope="col">Preview</th>
+        </tr>
+      </thead>
+      <tbody>
+          {% for feature in features_list %}
+        <tr class="table-info">
+          <th scope="row">{{ feature.id }}</th>
+              <td>
+                <input class="form-check-input banners-checkbox" name="banners" type="checkbox" value="{{ feature.id }}" id="subscriber-{{ loop.index }}">
+                <label class="form-check-label" for="subscriber-{{ loop.index }}">
+                {{ feature.name }}
+                </label>
+              </td>
+              <td>
+                <a href="/edit_feature/{{ feature.id }}" class="btn btn-Info bg-gradient btn-feature ms-2">
+                  <i class="fa-regular fa-pen-to-square"></i>
+                </a>
+              </td>
+              <td>
+                <a href="/delete_features/{{ feature.id }}" class="btn btn-danger bg-gradient btn-feature ms-2">
+                  <i class="fas fa-minus"></i>
+                </a>
+              </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  
+  {% endblock %}
+  
+  {% block scripts %}
+  {% endblock %}

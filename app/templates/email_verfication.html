@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Verify Email{% endblock %}
+{% block content %}
+<h3 class="text-center"> Verify Email </h3>
+<div class="forms" style="width: 30%; margin: 0 auto; margin-top: 5rem;">
+    <form method="POST" >
+        <div class="form-group m-3" >
+            <label for="Verify_id">Please, Enter the code you recived in your Email:</label>
+            <input type="text" class="form-control" name="verify_code" id="Verify_id">
+        </div>
+        <div class="form-group text-center">
+            <button type="submit" class="btn btn-primary">Send</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

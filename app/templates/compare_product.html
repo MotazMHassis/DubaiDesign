@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}Product Comparison{% endblock %}
+{% block content %}
+<div style="margin-top: 6rem;" class="container">
+    <h1 class="text-center">Comparison</h1>
+    <div class="text-center container" style="width: 15rem;margin-top: 1rem;">
+        <div style="margin-bottom: 1rem;">
+            <label for="company_name" class="form-label">Choose Company name</label>
+            <select name="company_name" id="company_id_compare" class="form-select">
+                    {% if 'this_company' in session %}
+                        <option value="{{session.this_company}}" selected>{{session.this_company}}</option>
+                        {% for company in companies %}
+                            {% if company.name == session.this_company %}
+                            {% else %}
+                            <option value="{{company.name}}">{{company.name}}</option>
+                            {% endif %}
+                        {% endfor %}
+                    {% else %}
+                        {% for company in companies %}
+                        <option value="{{company.name}}">{{company.name}}</option>
+                        {% endfor %}
+                    {% endif %}
+
+            </select>
+        </div>
+        <div>
+            {% if 'this_category' in session %}
+            <input id="session_category" type="text" value="{{session.this_category}}" hidden>
+            {% else %}
+            <input id="session_category" type="text" value="" hidden>
+            {% endif %}
+            <label for="category" class="form-label">Choose Category</label>
+            <select name="category" id="category_id_compare" class="form-select">
+                <option value="all">All Categories</option>
+                {% for category in categories %}
+                <option value="{{category.name}}">{{category.name}}</option>
+                {% endfor %}
+            </select>
+        </div>
+    </div>
+    <div style="background-color: transparent;" class="row compare-section">
+        <div class="col-md-6">
+            <div class="card phone-compare">
+                <div class="card-body" id="product1-image">
+                    <!-- Product 1 image will be dynamically inserted here -->
+                </div>
+                <div>
+                    {% if 'this_product' in session %}
+                    <input id="session_product1" type="text" value="{{session.this_product}}" hidden>
+                    <input id="session_product1_id" type="text" value="{{session.this_product_id}}" hidden>
+                    {% else %}
+                    <input id="session_product1" type="text" value="" hidden>
+                    <input id="session_product1_id" type="text" value="" hidden>
+                    {% endif %}
+                    <label for="product1" class="form-label">Choose Product 1</label>
+                    <select name="product1" id="product1_compare" class="form-select" required>
+                        <!-- Options will be dynamically populated -->
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card phone-compare">
+                <div class="card-body" id="product2-image">
+                    <!-- Product 2 image will be dynamically inserted here -->
+                </div>
+                <div>
+                    <label for="product2" class="form-label">Choose Product 2</label>
+                    <select name="product2" id="product2_compare" class="form-select" required>
+                        <!-- Options will be dynamically populated -->
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="text-center">
+            <button type="button" id="compare-btn_compare" class="btn mt-2">Compare</button>
+        </div>
+    </div>
+    <div id="comparison-results" class="mt-4">
+        <!-- Comparison results will be dynamically inserted here -->
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/compare.js') }}"></script>
+
+{% endblock %}

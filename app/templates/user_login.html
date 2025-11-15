@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}Dubai Design || User Login{% endblock %}
+{% block content %}
+
+    <div class="wrapper">
+        <div class="auth-content">
+            <div class="card">
+                <div class="card-body text-center">
+                    <div class="mb-4">
+                        <img class="brand" style="width: 8rem;" src="{{ url_for('static', filename='uploads/logo.png') }}" alt="logo">
+                    </div>
+                    <h6 class="mb-4 text-muted">Login to your account</h6>
+                    <form id="registrationForm" method="POST" novalidate>
+                        <div class="mb-3 text-start">
+                            <label for="email" class="form-label">Email adress</label>
+                            <input type="email" class="form-control" name="email" id="email" placeholder="Enter Email" required>
+                            <div class="invalid-feedback">
+                                <i class="fas fa-exclamation-circle"></i> Please enter a valid email address.
+                            </div>
+                        </div>
+                        <div class="mb-3 text-start">
+                            <label for="password" class="form-label">Password</label>
+                            <input type="password" class="form-control" name="password" id="password" placeholder="Password" required>
+                            <div class="invalid-feedback">
+                                <i class="fas fa-exclamation-circle"></i> Password must be at least 8 characters long, include an uppercase letter, a lowercase letter, and a number.
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary shadow-2 mb-4"><a style="color: white;text-decoration: none;" >Login</a></button>
+                    </form>
+                    <p class="mb-2 text-muted">Forgot password? <a href="/forget_password">Reset</a></p>
+                    <p class="mb-0 text-muted">Don't have account yet? <a href="/signup">Signup</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endblock %}
+
+    {% block scripts %}
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('registrationForm');
+            const email = document.getElementById('email');
+            const password = document.getElementById('password');
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[a-zA-Z\d]{8,}$/;
+
+            function setValidationMessage(input, isValid, message) {
+                input.classList.toggle('is-invalid', !isValid);
+                input.classList.toggle('is-valid', isValid);
+                const feedbackElement = input.nextElementSibling;
+                if (feedbackElement && feedbackElement.classList.contains('invalid-feedback')) {
+                    feedbackElement.textContent = message;
+                }
+            }
+
+
+            function validateEmail() {
+                const isValid = emailRegex.test(email.value);
+                setValidationMessage(email, isValid, 'Please enter a valid email address.');
+                return isValid;
+            }
+
+            function validatePassword() {
+                const isValid = password.value.length >= 8;
+                setValidationMessage(password, isValid, 'Password must be at least 8 characters long.');
+                return isValid;
+            }
+
+            email.addEventListener('input', validateEmail);
+            password.addEventListener('input', validatePassword);
+
+
+            form.addEventListener('submit', function(event) {
+
+                const isEmailValid = validateEmail();
+                const isPasswordValid = validatePassword();
+
+
+                if (!(isEmailValid && isPasswordValid)) {
+                    event.preventDefault();
+                    form.classList.add('was-validated');
+                }
+            });
+        });
+    </script>
+
+    {% endblock %}

@@ -1,0 +1,1 @@
+call "C:\Users\antec\Desktop\Arma Site\Arma\armavenv\Scripts\activate"

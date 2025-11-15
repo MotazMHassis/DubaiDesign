@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Change Admin Code{% endblock %}
+{% block content %}
+
+<div class="wrapper">
+    <div class="auth-content">
+        <div class="card">
+            <div class="card-body text-center">
+                <div class="mb-4">
+                    <img class="brand" style="width: 8rem;" src="{{ url_for('static', filename='uploads/logo.png') }}" alt="logo">
+                </div>
+                <h6 class="mb-4 text-muted">Change Admin Code</h6>
+                <form method="POST" >
+                    <div class="form-group m-3" >
+                        <input type="text" class="form-control" name="current_admin_code" id="current_admin_code" placeholder="Please, Enter current admin code">
+                    </div>
+                    <div class="form-group m-3" >
+                        <input type="text" class="form-control" name="new_admin_code" id="new_admin_code" placeholder="Please, Enter your new admin code">
+                    </div>
+                    <div class="form-group text-center">
+                        <button type="submit" class="btn btn-primary">Apply</button>
+                    </div>
+                </form>
+                <p class="mb-2 text-muted">Forgot password? <a href="forget_password">Reset</a></p>
+                <p class="mb-0 text-muted">Don't have account yet? <a href="/signup">Signup</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
